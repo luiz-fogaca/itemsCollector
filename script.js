@@ -8,17 +8,17 @@ const botaoReiniciar = document.getElementById("reiniciar");
 let pontuacao = 0;
 let vidas = 3;
 let jogoAtivo = true;
-let velocidade = 2;
+let velocidade = 5;
 
 let personagem = {
-    x: canvas.width / 2 - 25,
-    y: canvas.height - 40,
-    largura: 50,
-    altura: 40,
+    x: canvas.width / 2 - 60,
+    y: canvas.height - 20,
+    largura: 120,
+    altura: 20,
     velocidade: 20
 }
 
-let items = [];
+let itens = [];
 
 document.addEventListener("keydown", function (event) {
     if (!jogoAtivo) {
@@ -47,7 +47,7 @@ function criarItem() {
     const perigoso = Math.random() < 0.2;
 
     let item = {
-        x: Math.random() * canvas.width,
+        x: Math.random() * (canvas.width - 30),
         y: 0,
         largura: 30,
         altura: 30,
@@ -60,22 +60,22 @@ function criarItem() {
 }
 
 function desenharPersonagem() {
-    ctx.fillStyle = brown;
-    ctx.fillRect(personagem.x, personagem.y - personagem.altura, personagem.largura, personagem.altura);
+    ctx.fillStyle = "brown";
+    ctx.fillRect(personagem.x, personagem.y, personagem.largura, personagem.altura);
 }
 
-function desenharItens() {
-    for (let item of items) {
+function desenharitens() {
+    for (let item of itens) {
         if (item.perigoso) {
-            ctx.fillStyle = red;
+            ctx.fillStyle = "red";
         } else {
-            ctx.fillStyle = green;
+            ctx.fillStyle = "green";
         }
-        ctx.fillRect(item.x, item.y - item.altura, item.largura, item.altura);
+        ctx.fillRect(item.x, item.y, item.largura, item.altura);
     }
 }
 
-function atualizarItens() {
+function atualizaritens() {
 
     for (let i = itens.length - 1; i >= 0; i--) {
 
@@ -119,11 +119,11 @@ function encerrarJogo() {
 }
 
 function desenharFimDeJogo() {
-    ctx.fillStyle = "white";
+    ctx.fillStyle = "black";
     ctx.font = "40px Arial";
-    ctx.fillText("FIM DE JOGO", 0, 0);
+    ctx.fillText("FIM DE JOGO", 170, 200);
     ctx.font = "20px Arial";
-    ctx.fillText("Pontuação: " + pontuacao, 0, canvas.height - 20);
+    ctx.fillText("Pontuação: " + pontuacao, 220, 240);
 }
 
 let contador = 0;
@@ -136,9 +136,9 @@ function atualizarJogo() {
             criarItem();
             contador = 0;
         }
-        atualizarItens();
+        atualizaritens();
         desenharPersonagem();
-        desenharItens();
+        desenharitens();
     } else {
         desenharFimDeJogo();
     }
@@ -155,5 +155,5 @@ botaoReiniciar.addEventListener("click", function () {
     itens = [];
     personagem.x = (canvas.width - personagem.largura) / 2;
     elementoPts.textContent = 0;
-    elementoVidas.textContent = 0;
+    elementoVidas.textContent = 3;
 });
