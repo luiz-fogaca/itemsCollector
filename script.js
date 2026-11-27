@@ -60,6 +60,17 @@ function criarItem() {
 }
 
 function desenharPersonagem(){
-    ctx.fillStyle = green;
-    ctx.fillRect(personagem.x, personagem.y + personagem.altura, personagem.largura, personagem.altura);
+    ctx.fillStyle = brown;
+    ctx.fillRect(personagem.x, personagem.y - personagem.altura, personagem.largura, personagem.altura);
+}
+
+function desenharItens(){
+    for (let item of items){
+        if (item.perigoso) {
+            ctx.fillStyle = red;
+        } else {
+            ctx.fillStyle = green;
+        }
+        ctx.fillRect(item.x, item.y - item.altura, item.largura, item.altura);
+    }
 }
