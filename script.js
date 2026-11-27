@@ -6,7 +6,7 @@ const elementoVidas = document.getElementById("vidas");
 const botaoReiniciar = document.getElementById("reiniciar");
 
 let pontuacao = 0;
-let vidas = 0;
+let vidas = 3;
 let jogoAtivo = true;
 let velocidade = 2;
 
@@ -73,4 +73,43 @@ function desenharItens(){
         }
         ctx.fillRect(item.x, item.y - item.altura, item.largura, item.altura);
     }
+}
+
+function atualizarItens() {
+
+    for (let i = itens.length - 1; i >= 0; i--) {
+
+        let item = itens[i];
+
+        item.y += item.velocidade;
+
+        let colisao =
+            personagem.x < item.x + item.largura &&
+            personagem.x + personagem.largura > item.x &&
+            personagem.y < item.y + item.altura &&
+            personagem.y + personagem.altura > item.y;
+
+        if (colisao) {
+            if (item.perigoso) {
+
+                vidas--;
+
+                elementoVidas.textContent = vidas;
+
+                if (vidas === 0) {
+                    encerrarJogo();
+                }
+            } else {
+                pontuacao++;
+                elementoPts.textContent = pontuacao;
+            }
+            itens.splice(i, 1);
+        }
+
+        else if (item.y > canvas.height) {
+            itens.splice(i, 1);
+        }
+
+    }
+
 }
