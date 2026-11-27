@@ -8,14 +8,14 @@ const botaoReiniciar = document.getElementById("reiniciar");
 let pontuacao = 0;
 let vidas = 3;
 let jogoAtivo = true;
-let velocidade = 5;
+let velocidade = 3;
 
 let personagem = {
     x: canvas.width / 2 - 60,
     y: canvas.height - 20,
     largura: 120,
     altura: 20,
-    velocidade: 20
+    velocidade: 21
 }
 
 let itens = [];
@@ -107,6 +107,9 @@ function atualizaritens() {
         }
 
         else if (item.y > canvas.height) {
+            if (!item.perigoso) {
+                vidas--;
+            }
             itens.splice(i, 1);
         }
 
