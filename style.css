@@ -5,6 +5,15 @@ body {
     color: white;
 }
 
+.canvaseinstrucoes {
+    display: flex;
+    justify-content: center;
+}
+
+.comojogar {
+    margin: 50px;
+}
+
 .informacoes {
     display: flex;
     justify-content: center;

@@ -109,7 +109,13 @@ function atualizaritens() {
         else if (item.y > canvas.height) {
             if (!item.perigoso) {
                 vidas--;
+                elementoVidas.textContent = vidas;
+
+                if (vidas === 0) {
+                    encerrarJogo();
+                }
             }
+
             itens.splice(i, 1);
         }
 
