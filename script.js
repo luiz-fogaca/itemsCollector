@@ -19,3 +19,25 @@ let personagem = {
 }
 
 let items = [];
+
+document.addEventListener("keydown", function(event) {
+    if (!jogoAtivo) {
+        return;
+    }
+
+    if (event.key === "ArrowLeft") {
+        personagem.x -= personagem.velocidade;
+    }
+
+    if (event.key === "ArrowRight") {
+        personagem.x += personagem.velocidade;
+    }
+
+    if (personagem.x < 0) {
+        personagem.x = 0;
+    }
+
+    if (personagem.x + personagem.largura > canvas.width) {
+        personagem.x = canvas.width - personagem.largura;
+    }
+});
