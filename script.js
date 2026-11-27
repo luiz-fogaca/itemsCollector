@@ -41,3 +41,20 @@ document.addEventListener("keydown", function(event) {
         personagem.x = canvas.width - personagem.largura;
     }
 });
+
+function criarItem() {
+
+    const perigoso = Math.random() < 0.2;
+
+    let item = {
+        x: Math.random() * canvas.width,
+        y: 0,
+        largura: 30,
+        altura: 30,
+        velocidade: velocidade,
+        perigoso: perigoso
+    };
+
+    itens.push(item);
+
+}
