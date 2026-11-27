@@ -58,3 +58,8 @@ function criarItem() {
     itens.push(item);
 
 }
+
+function desenharPersonagem(){
+    ctx.fillStyle = green;
+    ctx.fillRect(personagem.x, personagem.y + personagem.altura, personagem.largura, personagem.altura);
+}
