@@ -113,3 +113,7 @@ function atualizarItens() {
     }
 
 }
+
+function encerrarJogo() {
+    jogoAtivo = false;
+}
