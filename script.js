@@ -11,7 +11,7 @@ let jogoAtivo = true;
 let velocidade = 2;
 
 let personagem = {
-    x: canvas.width/2 - 25,
+    x: canvas.width / 2 - 25,
     y: canvas.height - 40,
     largura: 50,
     altura: 40,
@@ -20,7 +20,7 @@ let personagem = {
 
 let items = [];
 
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", function (event) {
     if (!jogoAtivo) {
         return;
     }
@@ -59,13 +59,13 @@ function criarItem() {
 
 }
 
-function desenharPersonagem(){
+function desenharPersonagem() {
     ctx.fillStyle = brown;
     ctx.fillRect(personagem.x, personagem.y - personagem.altura, personagem.largura, personagem.altura);
 }
 
-function desenharItens(){
-    for (let item of items){
+function desenharItens() {
+    for (let item of items) {
         if (item.perigoso) {
             ctx.fillStyle = red;
         } else {
@@ -116,4 +116,12 @@ function atualizarItens() {
 
 function encerrarJogo() {
     jogoAtivo = false;
+}
+
+function desenharFimDeJogo() {
+    ctx.fillStyle = "white";
+    ctx.font = "40px Arial";
+    ctx.fillText("FIM DE JOGO", 0, 0);
+    ctx.font = "20px Arial";
+    ctx.fillText("Pontuação: " + pontuacao, 0, canvas.height - 20);
 }
