@@ -125,3 +125,21 @@ function desenharFimDeJogo() {
     ctx.font = "20px Arial";
     ctx.fillText("Pontuação: " + pontuacao, 0, canvas.height - 20);
 }
+
+let contador = 0;
+
+function atualizarJogo() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (jogoAtivo) {
+        contador += 20;
+        if (contador >= 900) {
+            criarItem();
+            contador = 0;
+        }
+        atualizarItens();
+        desenharPersonagem();
+        desenharItens();
+    } else {
+        desenharFimDeJogo();
+    }
+}
