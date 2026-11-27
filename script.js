@@ -143,3 +143,17 @@ function atualizarJogo() {
         desenharFimDeJogo();
     }
 }
+
+setInterval(atualizarJogo, 20);
+
+botaoReiniciar.addEventListener("click", function () {
+    pontuacao = 0;
+    vidas = 3;
+    velocidade = 2;
+    jogoAtivo = true;
+    contador = 0;
+    itens = [];
+    personagem.x = (canvas.width - personagem.largura) / 2;
+    elementoPts.textContent = 0;
+    elementoVidas.textContent = 0;
+});
