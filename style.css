@@ -31,3 +31,12 @@ button {
     width: 600px;
     padding: 10px;
 }
+
+.voltar {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: darkgray;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
