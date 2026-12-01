@@ -1,10 +1,20 @@
 body {
+    display: flex;
+    justify-content: center;
     background-color: slategray;
 }
 
+h2 {
+    font-size: 40px;
+}
+
+p {
+    font-size: 30px;
+}
+
 .comojogar {
-    width: 100%;
-    padding: 10%;
+    width: 600px;
+    padding: 10px;
     font-family: Arial, sans-serif;
     color: white;
     text-align: center;
