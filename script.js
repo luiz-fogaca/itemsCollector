@@ -158,7 +158,7 @@ setInterval(atualizarJogo, 20);
 botaoReiniciar.addEventListener("click", function () {
     pontuacao = 0;
     vidas = 3;
-    velocidade = 2;
+    velocidade = 3;
     jogoAtivo = true;
     contador = 0;
     itens = [];
